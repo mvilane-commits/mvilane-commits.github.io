@@ -15,7 +15,6 @@
     --creme: #F0D9B5;
     --creme-escuro: #C8A882;
     --marrom: #3D1F0A;
-    --cinza-tri: #B8C4C8;
     --laranja-geo: #D4651A;
   }
 
@@ -33,38 +32,26 @@
     position: relative;
   }
 
-  /* Fundo texturizado terracota — CSS only */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     background-color: #C4622D;
     background-image:
-      repeating-linear-gradient(
-        45deg,
-        rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px,
-        transparent 1px, transparent 8px
-      ),
-      repeating-linear-gradient(
-        -45deg,
-        rgba(0,0,0,0.025) 0px, rgba(0,0,0,0.025) 1px,
-        transparent 1px, transparent 8px
-      ),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 8px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.025) 0px, rgba(0,0,0,0.025) 1px, transparent 1px, transparent 8px),
       radial-gradient(ellipse at 30% 20%, #D4742A 0%, transparent 50%),
       radial-gradient(ellipse at 70% 80%, #A04A1A 0%, transparent 50%),
       radial-gradient(ellipse at 80% 10%, #C86030 0%, transparent 40%);
     z-index: -2;
   }
 
-  /* Triângulos geométricos decorativos no fundo */
   body::after {
     content: '';
     position: fixed;
     inset: 0;
     background-image:
-      /* triângulo teal grande esquerda */
       linear-gradient(135deg, var(--teal) 50%, transparent 50%),
-      /* triângulo creme pequeno direita */
       linear-gradient(315deg, rgba(240,217,181,0.15) 50%, transparent 50%);
     background-size: 180px 180px, 90px 90px;
     background-position: -40px 60px, calc(100% + 20px) 200px;
@@ -73,7 +60,6 @@
     z-index: -1;
   }
 
-  /* Padrão chevron xilo no fundo */
   .bg-pattern {
     position: fixed;
     inset: 0;
@@ -91,15 +77,10 @@
     z-index: 1;
   }
 
-  /* ── HEADER ── */
   .header {
     padding: 44px 0 36px;
     text-align: center;
     animation: surgir 0.7s ease both;
-  }
-
-  .nome-bloco {
-    margin-bottom: 10px;
   }
 
   .nome-pre {
@@ -124,7 +105,6 @@
     letter-spacing: -0.01em;
   }
 
-  /* Linha xilo decorativa */
   .xilo-linha {
     display: flex;
     align-items: center;
@@ -132,22 +112,14 @@
     margin: 12px auto;
     max-width: 280px;
   }
-
-  .xilo-linha::before,
-  .xilo-linha::after {
+  .xilo-linha::before, .xilo-linha::after {
     content: '';
     flex: 1;
     height: 2px;
     background: var(--marrom);
     opacity: 0.25;
   }
-
-  .xilo-linha span {
-    font-size: 12px;
-    opacity: 0.5;
-    letter-spacing: 3px;
-    color: var(--marrom);
-  }
+  .xilo-linha span { font-size: 12px; opacity: 0.5; letter-spacing: 3px; color: var(--marrom); }
 
   .tagline {
     font-family: 'Barlow Condensed', sans-serif;
@@ -159,7 +131,7 @@
     opacity: 0.6;
   }
 
-  /* ── DOIS DESTAQUES ── */
+  /* Dois destaques */
   .destaques {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -183,14 +155,14 @@
     box-shadow: 0 8px 24px rgba(61,31,10,0.35);
   }
 
-  .destaque-card .card-topo {
+  .card-topo {
     padding: 16px 14px 12px;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
 
-  .destaque-card .card-role {
+  .card-role {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 9px;
     font-weight: 700;
@@ -200,7 +172,7 @@
     opacity: 0.75;
   }
 
-  .destaque-card .card-titulo {
+  .card-titulo {
     font-family: 'Caveat', cursive;
     font-size: 17px;
     font-weight: 700;
@@ -208,7 +180,7 @@
     flex: 1;
   }
 
-  .destaque-card .card-rodape {
+  .card-rodape {
     padding: 8px 14px;
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 10px;
@@ -220,31 +192,6 @@
     justify-content: space-between;
   }
 
-  /* Urubu — teal */
-  .card-urubu {
-    background: var(--teal);
-    color: var(--creme);
-    box-shadow: 0 4px 16px rgba(42,110,122,0.3);
-  }
-  .card-urubu .card-rodape {
-    background: rgba(0,0,0,0.2);
-    color: rgba(240,217,181,0.8);
-  }
-  .card-urubu .card-role { color: var(--teal-claro); }
-
-  /* Pelo Caminho — marrom/creme */
-  .card-pelo {
-    background: var(--marrom);
-    color: var(--creme);
-    box-shadow: 0 4px 16px rgba(61,31,10,0.35);
-  }
-  .card-pelo .card-rodape {
-    background: rgba(0,0,0,0.25);
-    color: rgba(240,217,181,0.7);
-  }
-  .card-pelo .card-role { color: var(--creme-escuro); }
-
-  /* Triângulo decorativo dentro do card */
   .card-tri {
     position: absolute;
     bottom: 28px;
@@ -253,21 +200,21 @@
     height: 0;
     opacity: 0.15;
   }
-  .card-urubu .card-tri {
-    border-left: 22px solid transparent;
-    border-right: 22px solid transparent;
-    border-top: 38px solid var(--creme);
-  }
-  .card-pelo .card-tri {
-    border-left: 22px solid transparent;
-    border-right: 22px solid transparent;
-    border-top: 38px solid var(--terracota);
-  }
 
-  /* ── LINKS NORMAIS ── */
-  .secao {
-    margin-top: 16px;
-  }
+  .card-urubu { background: url('urubu.jpg') center center / cover no-repeat; color: var(--creme); box-shadow: 0 4px 16px rgba(20,60,70,0.4); }
+  .card-urubu .card-topo { background: linear-gradient(to bottom, rgba(10,40,50,0.65) 0%, rgba(10,40,50,0.25) 100%); }
+  .card-urubu .card-rodape { background: rgba(10,40,50,0.82); color: rgba(240,217,181,0.9); }
+  .card-urubu .card-role { color: var(--teal-claro); }
+  .card-urubu .card-tri { border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 38px solid var(--creme); }
+
+  .card-pelo { background: url('pelo.jpg') center 20% / 150% no-repeat; color: var(--creme); box-shadow: 0 4px 16px rgba(61,31,10,0.4); }
+  .card-pelo .card-topo { background: linear-gradient(to bottom, rgba(30,15,5,0.65) 0%, rgba(30,15,5,0.25) 100%); }
+  .card-pelo .card-rodape { background: rgba(30,15,5,0.82); color: rgba(240,217,181,0.9); }
+  .card-pelo .card-role { color: var(--creme-escuro); }
+  .card-pelo .card-tri { border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 38px solid var(--terracota); }
+
+  /* Links */
+  .secao { margin-top: 16px; }
 
   .secao-label {
     font-family: 'Barlow Condensed', sans-serif;
@@ -283,13 +230,7 @@
     align-items: center;
     gap: 8px;
   }
-  .secao-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--marrom);
-    opacity: 0.2;
-  }
+  .secao-label::after { content: ''; flex: 1; height: 1px; background: var(--marrom); opacity: 0.2; }
 
   .links { display: flex; flex-direction: column; gap: 7px; }
 
@@ -317,41 +258,21 @@
     box-shadow: 0 6px 16px rgba(61,31,10,0.2);
   }
 
-  .btn-icon {
-    font-size: 16px;
-    flex-shrink: 0;
-    width: 24px;
-    text-align: center;
-  }
-
+  .btn-icon { font-size: 16px; flex-shrink: 0; width: 24px; text-align: center; }
   .btn-txt { flex: 1; }
-
-  .btn-seta {
-    font-size: 14px;
-    opacity: 0.35;
-    transition: transform 0.15s, opacity 0.15s;
-  }
+  .btn-seta { font-size: 14px; opacity: 0.35; transition: transform 0.15s, opacity 0.15s; }
   .link-btn:hover .btn-seta { transform: translateX(3px); opacity: 0.7; }
 
-  /* Variantes */
   .v-creme  { background: rgba(240,217,181,0.55); }
   .v-creme:hover { background: rgba(240,217,181,0.75); }
-
   .v-teal   { background: rgba(42,110,122,0.18); border-color: rgba(42,110,122,0.3); }
   .v-teal:hover { background: rgba(42,110,122,0.28); }
-
   .v-escuro { background: rgba(61,31,10,0.18); border-color: rgba(61,31,10,0.2); }
   .v-escuro:hover { background: rgba(61,31,10,0.28); }
-
-  .v-contato {
-    background: rgba(61,31,10,0.75);
-    color: var(--creme);
-    border-color: transparent;
-  }
+  .v-contato { background: rgba(61,31,10,0.75); color: var(--creme); border-color: transparent; }
   .v-contato:hover { background: rgba(61,31,10,0.9); }
   .v-contato .btn-seta { color: var(--creme-escuro); }
 
-  /* ── FOOTER ── */
   .footer {
     margin-top: 48px;
     text-align: center;
@@ -385,20 +306,15 @@
 
 <div class="container">
 
-  <!-- Header -->
   <div class="header">
-    <div class="nome-bloco">
-      <span class="nome-pre">música autoral brasileira</span>
-      <span class="nome">Marco Vilane</span>
-    </div>
+    <span class="nome-pre">música autoral brasileira</span>
+    <span class="nome">Marco Vilane</span>
     <div class="xilo-linha"><span>★ ★ ★</span></div>
     <span class="tagline">Cantor · Compositor · Poeta · Contador de causo</span>
   </div>
 
-  <!-- Dois destaques -->
   <div class="destaques">
-
-    <a href="https://tr.ee/GfA2jHLPEy" class="destaque-card card-urubu" target="_blank" rel="noopener">
+    <a href="https://youtu.be/18STuXz-NsM" class="destaque-card card-urubu" target="_blank" rel="noopener">
       <div class="card-tri"></div>
       <div class="card-topo">
         <span class="card-role">O intérprete</span>
@@ -421,14 +337,12 @@
         <span>→</span>
       </div>
     </a>
-
   </div>
 
-  <!-- Contato -->
   <div class="secao">
     <div class="secao-label">Contato</div>
     <div class="links">
-      <a href="https://wa.me/55SEUNUMERO" class="link-btn v-contato" target="_blank" rel="noopener">
+      <a href="https://wa.me/5511984277604" class="link-btn v-contato" target="_blank" rel="noopener">
         <span class="btn-icon">📲</span>
         <span class="btn-txt">Contratações e Shows</span>
         <span class="btn-seta">→</span>
@@ -436,26 +350,25 @@
     </div>
   </div>
 
-  <!-- Singles -->
   <div class="secao">
     <div class="secao-label">Singles</div>
     <div class="links">
-      <a href="https://tr.ee/xxtJT-_oDl" class="link-btn v-creme" target="_blank" rel="noopener">
+      <a href="https://open.spotify.com/intl-pt/track/4sCyhOaEaYxDfL5nnWHULU" class="link-btn v-creme" target="_blank" rel="noopener">
         <span class="btn-icon">🎵</span>
-        <span class="btn-txt">Urubu Tá com Raiva do Boi — Spotify</span>
+        <span class="btn-txt">Urubu Tá com Raiva do Boi</span>
         <span class="btn-seta">→</span>
       </a>
-      <a href="https://tr.ee/hU0xK4xhtt" class="link-btn v-creme" target="_blank" rel="noopener">
+      <a href="https://open.spotify.com/intl-pt/track/3oDphwtK774k8AW2GNBjAd" class="link-btn v-creme" target="_blank" rel="noopener">
         <span class="btn-icon">🎵</span>
         <span class="btn-txt">Pelo Caminho Que Eu Trilho</span>
         <span class="btn-seta">→</span>
       </a>
-      <a href="https://tr.ee/N6f3NYuK0g" class="link-btn v-creme" target="_blank" rel="noopener">
+      <a href="https://open.spotify.com/intl-pt/track/6zZeyAx4PONg3EZcDIQyOe" class="link-btn v-creme" target="_blank" rel="noopener">
         <span class="btn-icon">🎵</span>
         <span class="btn-txt">O Amor É um Ovo</span>
         <span class="btn-seta">→</span>
       </a>
-      <a href="https://tr.ee/-76IhBIlfk" class="link-btn v-creme" target="_blank" rel="noopener">
+      <a href="https://open.spotify.com/intl-pt/track/6uDyKEy7RQoRX0GTITdTI8" class="link-btn v-creme" target="_blank" rel="noopener">
         <span class="btn-icon">🎵</span>
         <span class="btn-txt">Água</span>
         <span class="btn-seta">→</span>
@@ -463,16 +376,15 @@
     </div>
   </div>
 
-  <!-- Plataformas -->
   <div class="secao">
     <div class="secao-label">Plataformas</div>
     <div class="links">
-      <a href="https://tr.ee/oqdow5cpSF" class="link-btn v-teal" target="_blank" rel="noopener">
+      <a href="https://open.spotify.com/intl-pt/artist/2GtaJVqceVA6xEcFcUQAMD" class="link-btn v-teal" target="_blank" rel="noopener">
         <span class="btn-icon">♪</span>
         <span class="btn-txt">Marco Vilane no Spotify</span>
         <span class="btn-seta">→</span>
       </a>
-      <a href="https://tr.ee/Jl1FNeOpKb" class="link-btn v-teal" target="_blank" rel="noopener">
+      <a href="https://youtube.com/@marcovilaneoficial" class="link-btn v-teal" target="_blank" rel="noopener">
         <span class="btn-icon">▶</span>
         <span class="btn-txt">Canal no YouTube</span>
         <span class="btn-seta">→</span>
